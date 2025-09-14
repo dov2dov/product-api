@@ -12,13 +12,13 @@ data class Coupon(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "coupon_no", nullable = false)
-    val id: Long,
+    val id: Long = 0,
 
     @Column(name = "coupon_name", nullable = false, length = 100)
-    val couponName: String,
+    val couponName: String = "",
 
     @Column(name = "coupon_type")
-    val couponType: Int,
+    val couponType: Int = 0,
 
     @Column(name = "coupon_begin_date")
     val couponBeginDate: LocalDateTime? = null,
@@ -27,7 +27,7 @@ data class Coupon(
     val couponExpiredDate: LocalDateTime? = null,
 
     @Column(name = "is_use", nullable = false)
-    val isUse: Boolean? = false,
+    val isUse: Boolean = false,
 
     @Column(name = "coupon_discount_rate")
     val couponDiscountRate: Int? = null,
@@ -40,9 +40,9 @@ data class Coupon(
 
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "created_at", nullable = false)
-    val createdAt: LocalDateTime,
+    val createdAt: LocalDateTime = LocalDateTime.now(),
 
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "updated_at", nullable = false)
-    val updatedAt: LocalDateTime
+    val updatedAt: LocalDateTime = LocalDateTime.now()
 )

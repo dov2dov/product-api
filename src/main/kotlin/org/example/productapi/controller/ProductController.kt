@@ -19,14 +19,22 @@ class ProductController(
     fun getProducts(
         request: ProductRequest,
     ): List<ProductResponse?> {
-        return productService.getAllProducts()
+        return productService.getAllProducts(request)
     }
 
     @GetMapping("/{id}")
     fun getProductDetails(
         @PathVariable id: String
-    ) {
+    ): ProductResponse {
+        return productService.getProduct(id.toLong())
+    }
 
+    @GetMapping("/{id}/couponDiscount")
+    fun getProductCouponDiscount(
+        @PathVariable id: String,
+        @RequestParam couponNo: Long,
+    ): Map<String, Int> {
+        return productService.getProductCouponSalePrice(id.toLong(), couponNo)
     }
 
 }
